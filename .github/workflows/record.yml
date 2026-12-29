@@ -13,9 +13,10 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 12 # GitHub runs 20 jobs at once for one account: leave room for the app's own checks
       matrix:
         voice: [am_michael, af_heart]
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,12 +31,14 @@ jobs:
           done
       - run: |
           for n in 0 1 2 3; do
-            python tools/record.py ${{ matrix.voice }} $((${{ matrix.part }} * 4 + n)) 40 &
+            python tools/record.py ${{ matrix.voice }} $((${{ matrix.part }} * 4 + n)) 72 &
             pids="$pids $!"
           done
           for p in $pids; do wait $p; done
-          mkdir new && find audio -type f | sort | comm -23 - before.txt | xargs -r cp --parents -t new
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        run: mkdir new && find audio -type f | sort | comm -23 - before.txt | xargs -r cp --parents -t new
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.voice }}-${{ matrix.part }}
           path: new/audio
@@ -44,6 +47,7 @@ jobs:
           compression-level: 0
   keep:
     needs: record
+    if: always() # keeps what was recorded, also when a part failed
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
