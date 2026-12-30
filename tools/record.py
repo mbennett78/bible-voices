@@ -13,16 +13,16 @@ NAMES = re.compile(r"\b(" + "|".join(sorted(SAY, key=len, reverse=True)) + r")((
 # Words spelled one way and said two ways. The first rule that fits wins.
 TWO_WAYS = [(re.compile(a), b) for a, b in [
     (r"\b(do you|ability to|up to|to|you in turn) read\b", r"\1 Qreed"), (r"\bread\b", "Qread"),
-    (r"\b(their|our|your|own|the|quiet|godly|undisciplined|saves) lives\b", r"\1 Qlivesn"), (r"\blives\b", "Qlives"),
-    (r"\blive\b", "Qlive"),
+    (r"\b(their|our|your|own|the|quiet|godly|undisciplined|saves?) lives\b", r"\1 Qlivesn"), (r"\blives\b", "Qlives"),
+    (r"\bthe live one\b", "the Qalive one"), (r"\blive\b", "Qlive"), (r"\blike lead\b", "like Qled"),
     (r"\b(one|LORD|he|He) tears\b", r"\1 Qtears"), (r"\btears\b", "Qteers"),
     (r"\bevery tear\b", "every Qteer"), (r"\btear\b", "Qtear"),
     (r"\b([Tt]heir) bows\b", r"\1 Qbeau"), (r"\bbows\b", "Qbows"),
-    (r"\b(faulty|a|Your|His|my|the) bow\b(?! stuck| before)(?<!from the bow)", r"\1 Qbow"),
+    (r"\b(faulty|a|Your|His|his|my|the|quiver and|sword and) bow\b(?! stuck| down| before)(?<!from the bow)", r"\1 Qbow"),
     (r"(?<!\bA )\bsow\b", "Qsow"),
     (r"\b(followed|paid|pay|Pay|and|divides|my) close\b", r"\1 Qclose"),
     (r"\bthe refuse\b", "the Qrefuse"),
-    (r"\b(to|may|not|will|but|we|and|thanksgiving,) present (?=\w)(?!with you in|age|time)", r"\1 Qpresent "),
+    (r"\b(to|may|not|will|but|we|and|thanksgiving,|Then) present (?=\w)(?!with you in|age|time)", r"\1 Qpresent "),
 ]]
 
 

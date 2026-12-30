@@ -42,7 +42,7 @@ Ebed-melech=ˈiːbɛdmˌiːlɛk Haggai=hˈæɡaɪ Prochorus=pɹˈɑːkɚɹəs Ni
 Tabitha=tˈæbᵻθə Dionysius=dˌaɪənˈɪʃəs Damaris=dˈæmɚɹɪs Achaia=əkˈeɪə Demetrius=dᵻmˈiːtɹiəs Epaphroditus=ᵻpˌæfɹədˈaɪtəs Onesiphorus=ˌoʊnəsˈɪfɚɹəs
 Patmos=pˈætməs Bethel=bˈɛθəl Mahlah=mˈɑːlə Lo-debar=loʊdˈiːbɑːɹ Sanballat=sænbˈælət Hobab=hˈoʊbæb Haman=hˈeɪmən
 Samaria=səmˈɛɹiə Jezreel=dʒˈɛzɹiəl Michal=mˈaɪkəl Festus=fˈɛstəs Felix=fˈiːlɪks Miriam=mˈɪɹiəm
-Qbows=bˈaʊz Qlive=lˈɪv Qtears=tˈɛɹz Qlives=lˈɪvz Qlivesn=lˈaɪvz Qread=ɹˈɛd Qreed=ɹˈiːd Qbow=bˈoʊ Qbeau=bˈoʊz Qsow=sˈoʊ Qtear=tˈɛɹ Qteer=tˈɪɹ Qteers=tˈɪɹz Qclose=klˈoʊs Qrefuse=ɹˈɛfjuːs Qpresent=pɹᵻzˈɛnt
+Qbows=bˈaʊz Qlive=lˈɪv Qtears=tˈɛɹz Qlives=lˈɪvz Qlivesn=lˈaɪvz Qread=ɹˈɛd Qreed=ɹˈiːd Qbow=bˈoʊ Qbeau=bˈoʊz Qsow=sˈoʊ Qtear=tˈɛɹ Qteer=tˈɪɹ Qteers=tˈɪɹz Qalive=lˈaɪv Qled=lˈɛd Qclose=klˈoʊs Qrefuse=ɹˈɛfjuːs Qpresent=pɹᵻzˈɛnt
 Ephron=ˈiːfɹɑːn Smyrna=smˈɜːnə Colossae=kəlˈɑːsi Laodicea=leɪˌoʊdəsˈiːə Onesimus=oʊnˈɛsəməs Tychicus=tˈɪkəkəs
 """.split())
 
@@ -79,3 +79,29 @@ if __name__ == "__main__":
     T = Tokenizer(); print(len(SAY), 'max', MAX_PHONEME_LENGTH)
     bad = {c for v in SAY.values() for c in v if c not in T.vocab}; print('unknown sounds', bad)
     print({k: v for k, v in SAY.items() if any(c in bad for c in v)})
+
+# More names, for Genesis and Exodus.
+SAY_LAW = {}
+for line in """
+Abel-mizraim ˌeɪbəlmˈɪzɹeɪˌɪm|Abiasaph əbˈaɪəsˌæf|Abib ˈeɪbɪb|Abida əbˈaɪdə|Abihu əbˈaɪhuː|Abimael əbˈɪmeɪˌɛl|Accad ˈækæd|Achbor ˈækbɔːɹ|Adah ˈeɪdə|Adbeel ˈædbiːl|Admah ˈædmə|Adullamite ədˈʌləmˌaɪt
+Ahisamach əhˈɪsəmˌæk|Ahuzzath əhˈʌzæθ|Ai ˈeɪaɪ|Aiah ˈeɪə|Akan ˈeɪkən|Allon-bacuth ˌælənbˈækəθ|Almodad ælmˈoʊdæd|Amorite ˈæməɹˌaɪt|Amorites ˈæməɹˌaɪts|Amraphel ˈæmɹəfˌɛl|Anah ˈeɪnə|Anamites ˈænəmˌaɪts
+Aram-naharaim ˌɛɹəmnˌeɪəhˈeɪɹɪm|Aramean ˌæɹəmˈiːən|Areli əɹˈiːlaɪ|Arioch ˈɛɹiˌɑːk|Arodi ˈæɹədˌaɪ|Arvadites ˈɑːɹvədˌaɪts|Asenath ˈæsənˌæθ|Asherah əʃˈɪɹə|Ashteroth-karnaim ˌæʃtɚɹɑːθkɑːɹnˈeɪɪm|Asshur ˈæʃɚ|Asshurites ˈæʃəɹˌaɪts
+Assir ˈæsɚ|Atad ˈeɪtæd|Avith ˈeɪvɪθ|Baal-hanan bˌeɪəlhˈeɪnən|Baal-zephon bˌeɪəlzˈiːfɑːn|Babylon bˈæbɪlˌɑːn|Basemath bˈæsəmˌæθ|Becher bˈiːkɚ|Bedad bˈiːdæd|Beer-lahai-roi bˌɪɹləhˌaɪɹˈɔɪ|Beeri biˈɪɹaɪ|Beersheba bɪɹʃˈiːbə|Bela bˈiːlə
+Ben-ammi bˌɛnˈæmaɪ|Ben-oni bˌɛnˈoʊnaɪ|Bera bˈɪɹə|Bered bˈɪɹɛd|Bethuel bəθˈuːəl|Birsha bˈɪɹʃə|Bozrah bˈɑːzɹə|Calah kˈeɪlə|Calneh kˈælnə|Caphtorites kˈæftəɹˌaɪts|Carmi kˈɑːɹmaɪ|Casluhites kˈæsləhˌaɪts|Chedorlaomer kˌɛdɚleɪˈoʊmɚ
+Cheran kˈɪɹən|Chesed kˈiːsɛd|Chezib kˈiːzɪb|Dedan dˈiːdən|Dinhabah dˈɪnhəbə|Dishan dˈaɪʃən|Dishon dˈaɪʃɑːn|Ebal ˈiːbəl|Eder ˈiːdɚ|Edomites ˈiːdəmˌaɪts|Ehi ˈiːhaɪ|El-Elohe-Israel ˌɛlɛlˌoʊheɪˈɪzɹiəl|El-paran ˌɛlpˈɛɹən|Elah ˈiːlə|Elam ˈiːləm
+Eldaah ɛldˈeɪə|Elim ˈiːlɪm|Eliphaz ˈɛlɪfˌæz|Elisheba ᵻlˈɪʃəbə|Elkanah ɛlkˈeɪnə|Ellasar ˈɛləsˌɑːɹ|Elon ˈiːlɑːn|Elzaphan ɛlzˈeɪfən|Emites ˈiːmaɪts|En-mishpat ˌɛnmˈɪʃpæt|Enaim ᵻnˈeɪɪm|Epher ˈiːfɚ|Erech ˈiːɹɛk|Eri ˈɪɹaɪ|Esek ˈiːsɛk
+Ezer ˈiːzɚ|Gaham ɡˈeɪhəm|Galeed ɡˈæliˌɛd|Gatam ɡˈeɪɾəm|Gera ɡˈɪɹə|Gershom ɡˈɜːʃəm|Gershon ɡˈɜːʃən|Gether ɡˈiːθɚ|Gihon ɡˈaɪhɑːn|Girgashites ɡˈɜːɡəʃˌaɪts|Goshen ɡˈoʊʃən|Guni ɡˈuːnaɪ|Hadad hˈeɪdæd|Hadoram hədˈɔːɹəm|Haggi hˈæɡaɪ
+Hamathites hˈeɪməθˌaɪts|Hamul hˈeɪməl|Hanoch hˈeɪnɑːk|Hazarmaveth hˌeɪzɚmˈeɪvəθ|Hazazon-tamar hˌæzəzˌɑːntˈeɪmɚ|Heber hˈiːbɚ|Hemam hˈiːməm|Hirah hˈaɪɹə|Hori hˈɔːɹaɪ|Hur hˈɜːɹ|Husham hˈuːʃəm|Hushim hˈuːʃɪm|Imnah ˈɪmnə|Irad ˈaɪɹæd|Iram ˈaɪɹəm
+Ishvi ˈɪʃvaɪ|Izhar ˈɪzhɑːɹ|Jabal dʒˈeɪbəl|Jachin dʒˈeɪkɪn|Jahleel dʒˈɑːliˌɛl|Jahzeel dʒˈɑːziˌɛl|Jalam dʒˈeɪləm|Jamin dʒˈeɪmɪn|Japheth dʒˈeɪfɛθ|Jared dʒˈɛɹəd|Javan dʒˈeɪvən|Jebusites dʒˈɛbjuːsˌaɪts|Jegar-sahadutha dʒˌiːɡɑːɹsˌeɪəhədˈuːθə
+Jemuel dʒˈɛmjuːəl|Jerah dʒˈɪɹə|Jetheth dʒˈiːθɛθ|Jetur dʒˈiːtɚ|Jeush dʒˈiːʌʃ|Jezer dʒˈiːzɚ|Jochebed dʒˈɑːkəbˌɛd|Kemuel kˈɛmjuːəl|Kenan kˈiːnən|Kenaz kˈiːnæz|Kenites kˈiːnaɪts|Kenizzites kˈɛnɪzˌaɪts|Keturah kətˈʊɹə|Kiriath-arba kˌɪɹiæθˈɑːɹbə
+Korahites kˈɔːɹəhˌaɪts|Lasha lˈeɪʃə|Lehabites ləhˈeɪbaɪts|Leummites liˈʌmaɪts|Libni lˈɪbnaɪ|Lotan lˈoʊtən|Maacah mˈeɪəkə|Machir mˈeɪkɪɹ|Machpelah mækpˈiːlə|Madai mˈædaɪ|Magdiel mˈæɡdiəl|Mahalath mˈeɪəlˌæθ|Mahanaim mˌeɪəhnˈeɪɪm|Mahli mˈɑːlaɪ
+Malchiel mˈælkiəl|Mamre mˈæmɹi|Manahath mˈænəhˌæθ|Marah mˈɛɹə|Masrekah mˈæsɹəkə|Matred mˈeɪtɹɛd|Me-zahab mˈɛzəhˌæb|Medan mˈiːdæn|Mehetabel məhˈɛɾəbˌɛl|Mehujael məhˈuːdʒeɪˌɛl|Merari məɹˈɛɹaɪ|Mesha mˈiːʃə|Methusael məθˈuːseɪˌɛl
+Midianite mˈɪdiənˌaɪt|Midianites mˈɪdiənˌaɪts|Mishael mˈɪʃeɪˌɛl|Moabites mˈoʊəbˌaɪts|Moreh mˈɔːɹə|Mushi mˈuːʃaɪ|Naamah nˈeɪəmə|Nadab nˈeɪdæb|Nahath nˈeɪhæθ|Naphish nˈeɪfɪʃ|Naphtuhites nˈæftəhˌaɪts|Nebaioth nəbˈeɪɑːθ|Nepheg nˈiːfɛɡ
+Oholibamah oʊhˌoʊlɪbˈɑːmə|Onam ˈoʊnəm|Paddan-aram pˌædənˈɛɹəm|Pathrusites pəθɹˈuːsaɪts|Pau pˈeɪuː|Peniel pənˈaɪəl|Penuel pənˈuːəl|Perizzites pˈɛɹɪzˌaɪts|Phicol fˈaɪkɑːl|Pi-hahiroth pˌaɪhəhˈaɪɹɑːθ|Pinon pˈaɪnɑːn|Pishon pˈaɪʃɑːn|Pithom pˈaɪθəm
+Potiphar pˈɑːɾɪfɚ|Potiphera pətˈɪfɚɹə|Putiel pjˈuːtiəl|Raamah ɹˈeɪəmə|Rameses ɹˈæməsˌiːz|Rehoboth ɹəhˈoʊbɑːθ|Rehoboth-Ir ɹəhˌoʊbɑːθˈɪɹ|Rephaites ɹˈɛfeɪˌaɪts|Rephidim ɹˈɛfɪdˌɪm|Resen ɹˈiːsən|Reuel ɹˈuːəl|Reumah ɹˈuːmə|Rodanites ɹˈoʊdənˌaɪts
+Sabteca sˈæbtəkə|Seir sˈiːɚ|Sephar sˈiːfɑːɹ|Serah sˈɪɹə|Sered sˈɪɹɛd|Shaul ʃˈɔːl|Shaveh ʃˈeɪvə|Shaveh-kiriathaim ʃˌeɪvəkˌɪɹiəθˈeɪɪm|Sheba ʃˈiːbə|Sheleph ʃˈiːlɛf|Shemeber ʃɛmˈiːbɚ|Shepho ʃˈiːfoʊ|Shimei ʃˈɪmiˌaɪ|Shinab ʃˈaɪnæb|Shua ʃˈuːə|Shuah ʃˈuːə
+Shuni ʃˈuːnaɪ|Shur ʃˈʊɹ|Sinites sˈaɪnaɪts|Sithri sˈɪθɹaɪ|Tahash tˈeɪhæʃ|Tebah tˈiːbə|Tema tˈiːmə|Teman tˈiːmən|Temanites tˈiːmənˌaɪts|Tiras tˈaɪɹəs|Togarmah toʊɡˈɑːɹmə|Tubal-cain tˌuːbəlkˈeɪn|Uri jˈʊɹaɪ|Urim jˈʊɹɪm|Uzal ˈuːzəl|Uzziel ˈʌziəl
+Zaavan zˈeɪəvən|Zaphenath-paneah zˌæfənæθpənˈiːə|Zeboiim zəbˈɔɪɪm|Zemarites zˈɛməɹˌaɪts|Zepho zˈiːfoʊ|Zibeon zˈɪbiən|Zichri zˈɪkɹaɪ|Zimran zˈɪmɹæn|Zipporah zɪpˈɔːɹə|Zoar zˈoʊɚ|Zohar zˈoʊhɑːɹ|Zuzites zˈuːzaɪts|Hebrews hˈiːbɹuːz
+""".strip().splitlines():
+    SAY_LAW.update(x.split(" ") for x in line.split("|"))
+SAY = {**SAY_LAW, **SAY}
